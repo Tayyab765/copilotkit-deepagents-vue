@@ -1,0 +1,67 @@
+{
+ "root": "vue/deepagents",
+ "savedAt": "2026-12-03",
+ "pages": {
+  "/vue/deepagents": [
+   "/vue/deepagents/backend/copilot-runtime",
+   "/vue/deepagents/inspector"
+  ],
+  "/vue/deepagents/frontend-tools": [],
+  "/vue/deepagents/telemetry": [],
+  "/vue/deepagents/multi-agent/subagents": [
+   "/vue/deepagents/shared-state",
+   "/vue/deepagents/shared-state/streaming"
+  ],
+  "/vue/deepagents/build-with-agents": [],
+  "/vue/deepagents/webmcp": [
+   "/vue/deepagents/frontend-tools"
+  ],
+  "/vue/deepagents/community-frameworks": [],
+  "/vue/deepagents/prebuilt-components": [],
+  "/vue/deepagents/custom-look-and-feel/slots": [],
+  "/vue/deepagents/prebuilt-components/copilot-threads-drawer": [],
+  "/vue/deepagents/custom-look-and-feel/headless-ui": [],
+  "/vue/deepagents/headless-threads": [
+   "/vue/deepagents/intelligence/quickstart",
+   "/vue/deepagents/intelligence/self-hosting",
+   "/vue/deepagents/intelligence/threads-explained",
+   "/vue/deepagents/threads-import"
+  ],
+  "/vue/deepagents/generative-ui/tool-rendering": [],
+  "/vue/deepagents/shared-state": [],
+  "/vue/deepagents/generative-ui/tool-based": [],
+  "/vue/deepagents/shared-state/rendering-in-app": [],
+  "/vue/deepagents/generative-ui/mcp-apps": [],
+  "/vue/deepagents/generative-ui/state-rendering": [],
+  "/vue/deepagents/shared-state/streaming": [],
+  "/vue/deepagents/shared-state/agent-readonly": [],
+  "/vue/deepagents/human-in-the-loop": [],
+  "/vue/deepagents/human-in-the-loop/useInterrupt": [
+   "/vue/deepagents/human-in-the-loop"
+  ],
+  "/vue/deepagents/human-in-the-loop/headless": [
+   "/vue/deepagents/human-in-the-loop/useInterrupt"
+  ],
+  "/vue/deepagents/human-in-the-loop/governed-actions": [],
+  "/vue/deepagents/inspector": [
+   "/vue/deepagents/AG-UI-Streams",
+   "/vue/deepagents/agent-config",
+   "/vue/deepagents/agentic-protocols/ag-ui",
+   "/vue/deepagents/backend/copilot-runtime",
+   "/vue/deepagents/backend/runtime-endpoints",
+   "/vue/deepagents/frontend-tools",
+   "/vue/deepagents/headless-threads",
+   "/vue/deepagents/intelligence/overview",
+   "/vue/deepagents/intelligence/quickstart",
+   "/vue/deepagents/learning",
+   "/vue/deepagents/quickstart",
+   "/vue/deepagents/shared-state",
+   "/vue/deepagents/shared-state/agent-readonly",
+   "/vue/deepagents/troubleshooting/debug-mode",
+   "/vue/deepagents/vs-code-extension"
+  ],
+  "/vue/deepagents/vs-code-extension": [
+   "/vue/deepagents/troubleshooting/event-inspector"
+  ]
+ }
+}

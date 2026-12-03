@@ -1,0 +1,25 @@
+// shared-state-streaming: the Deep Agents step's UI code, verbatim (app/page.tsx). It is React (@copilotkit/react-core), not Vue:
+// it cannot run in this Vue app. Kept here as evidence.
+
+import { useAgent } from "@copilotkit/react-core/v2";
+
+function YourMainContent() {
+  const { agent } = useAgent({
+    agentId: "sample_agent",
+  });
+
+  const state = (agent.state ?? {}) as {
+    searches?: { query: string; done: boolean }[];
+  };
+  const searches = state.searches ?? [];
+
+  return (
+    <div>
+      {searches.map((search, index) => (
+        <div key={index}>
+          {search.done ? "✅" : "⏳"} {search.query}
+        </div>
+      ))}
+    </div>
+  );
+}

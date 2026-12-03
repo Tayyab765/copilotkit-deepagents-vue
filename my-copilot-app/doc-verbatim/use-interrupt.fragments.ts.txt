@@ -1,0 +1,69 @@
+// Pausing the Agent for Input: the "Multiple interrupts" and "Preprocess with handler" fragments, verbatim.
+// Not compiled: fragments with no component around them (readValue / lookupUserDepartment come from elsewhere).
+
+// The LangGraph adapter sends the interrupt value as a JSON string.
+function readValue(value: unknown): Record<string, unknown> {
+  if (typeof value !== "string") return (value ?? {}) as Record<string, unknown>;
+  try {
+    return JSON.parse(value) as Record<string, unknown>;
+  } catch {
+    return {};
+  }
+}
+
+useInterrupt({
+  agentId: "gen-ui-interrupt",
+  enabled: (event) => readValue(event.value).type === "ask",
+});
+
+useInterrupt({
+  agentId: "gen-ui-interrupt",
+  enabled: (event) => readValue(event.value).type === "approval",
+});
+
+// ----
+
+const { slotProps } = useInterrupt({
+  agentId: "gen-ui-interrupt",
+  renderInChat: false,
+  handler: async ({ event, resolve }) => {
+    const department = await lookupUserDepartment();
+    // readValue is the helper from the previous sample.
+    const required = readValue(event.value).accessDepartment;
+
+    if (required === department || department === "admin") {
+      await resolve({ code: "AUTH_BY_DEPARTMENT" });
+      return;
+    }
+
+    return { department };
+  },
+});
+
+// ---- "Approve / Cancel example" (src/components/ApprovalPanel.vue) and "Multi-interrupt behavior", verbatim
+
+<script setup lang="ts">
+import { useInterrupt } from "@copilotkit/vue/v2";
+
+const { slotProps } = useInterrupt({ renderInChat: false });
+</script>
+
+<template>
+  <section v-if="slotProps">
+    <p>{{ slotProps.interrupt?.message ?? "Approve this action?" }}</p>
+    <button @click="slotProps.resolve({ approved: true })">Approve</button>
+    <button @click="slotProps.cancel()">Cancel</button>
+  </section>
+</template>
+
+// ----
+
+<template>
+  <ul v-if="slotProps">
+    <li v-for="item in slotProps.interrupts" :key="item.id">
+      {{ item.message }}
+      <button @click="slotProps.resolve({ ok: true }, item.id)">Approve</button>
+      <button @click="slotProps.cancel(item.id)">Cancel</button>
+    </li>
+  </ul>
+</template>
