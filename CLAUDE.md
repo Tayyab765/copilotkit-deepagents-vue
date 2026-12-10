@@ -19,12 +19,12 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 ## This harness
 
 - Ports (never 3000 / 8000):
-  - **5220**: frontend (Vite)
-  - **8630**: Copilot Runtime (my-copilot-app/server.deepagents.ts, one runtime per path prefix)
-  - **8631**: Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent
-  - **8635**: the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only)
+  - **5230**: frontend (Vite)
+  - **8640**: Copilot Runtime (my-copilot-app/server.deepagents.ts, one runtime per path prefix)
+  - **8641**: Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent
+  - **8645**: the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only)
 - Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
-- The doc's ports 5173 / 8200 / 8000 are overridden. The runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`), each a `LangGraphAgent` to a graph on 8631.
+- The doc's ports 5173 / 8200 / 8000 are overridden. The runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`), each a `LangGraphAgent` to a graph on 8641.
 - Each Deep Agents page's agent is the doc's Python tab verbatim in `backend/agents/*.py`; pages with no agent code run on `sample_agent` (the Deep Agents quickstart's Python agent: the Vue quickstart only sets up `BuiltInAgent`).
 - Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).
 - `vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings.

@@ -4,8 +4,8 @@ import StreamingDocument from "../components/interact/streaming/StreamingDocumen
 </script>
 
 <template>
-  <!-- HARNESS: runtime-url -> harness runtime 8630 /shared-state-streaming (doc: /api/copilotkit), graph state_streaming (backend/agents/state_streaming.py, from the page) -->
-  <CopilotKitProvider runtime-url="http://localhost:8630/shared-state-streaming/api/copilotkit">
+  <!-- HARNESS: runtime-url -> harness runtime 8640 /shared-state-streaming (doc: /api/copilotkit), graph state_streaming (backend/agents/state_streaming.py, from the page) -->
+  <CopilotKitProvider runtime-url="http://localhost:8640/shared-state-streaming/api/copilotkit">
     <StreamingDocument />
     <CopilotChat agent-id="writer" />
   </CopilotKitProvider>

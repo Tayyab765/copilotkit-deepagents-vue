@@ -11,8 +11,8 @@ const q = new URLSearchParams(location.search);
 </script>
 
 <template>
-  <!-- HARNESS: harness runtime 8630 /chat ("default" -> sample_agent, the Deep Agents quickstart agent) -->
-  <CopilotKitProvider runtime-url="http://localhost:8630/chat/api/copilotkit">
+  <!-- HARNESS: harness runtime 8640 /chat ("default" -> sample_agent, the Deep Agents quickstart agent) -->
+  <CopilotKitProvider runtime-url="http://localhost:8640/chat/api/copilotkit">
     <div style="height: 100vh">
       <SupportChat v-if="q.has('assistant')" />
       <SupportChatDisclaimer v-else-if="q.has('disclaimer')" />

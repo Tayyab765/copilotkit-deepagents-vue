@@ -1,9 +1,9 @@
 /**
  * One entry per tested doc page of https://docs.copilotkit.ai/vue/deepagents, in the order the clips are
  * numbered. docUrl, demoUrl and the filename are derived from project.config.ts.
- * One Vite app (5220), one root per route (my-copilot-app/src/App.vue). Quickstart: its own server.ts verbatim
- * (BuiltInAgent, 8635). Other pages: my-copilot-app/server.deepagents.ts (8630), LangGraphAgents to this repo's
- * Deep Agents on `langgraph dev` (8631, backend/langgraph.json). Pages that give no agent run on sample_agent,
+ * One Vite app (5230), one root per route (my-copilot-app/src/App.vue). Quickstart: its own server.ts verbatim
+ * (BuiltInAgent, 8645). Other pages: my-copilot-app/server.deepagents.ts (8640), LangGraphAgents to this repo's
+ * Deep Agents on `langgraph dev` (8641, backend/langgraph.json). Pages that give no agent run on sample_agent,
  * the Deep Agents quickstart's agent (harness code: the Vue quickstart only sets up BuiltInAgent).
  * Pages are grouped in pages-chat.ts, pages-genui.ts, pages-interact.ts and pages-declarative.ts (id = assignment.json pages[].id,
  * route = App.vue route).

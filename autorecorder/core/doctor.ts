@@ -177,9 +177,10 @@ function checkPages(rootDir: string, problems: Problem[]): void {
     }
     filenames.add(page.filename);
 
-    // A full-URL docPath is an explicit page outside docBaseUrl (QA-RULES §9: in another sidebar the framework's
-    // reader reaches, or linked from a reachable page), as drift.mjs and pages/common.py accept: not an escape.
-    if (!page.docUrl.startsWith(PROJECT.docBaseUrl) && !/^https?:\/\//.test(page.docPath ?? '')) {
+    // A full URL outside docBaseUrl is allowed when it is the same framework's frontend-neutral page (e.g.
+    // /agno/generative-ui/components with an Angular tab, for docBaseUrl /angular/agno; the slug's last segment, so vue/deepagents matches /deepagents/...); another framework is not.
+    const sameFramework = page.docUrl.startsWith(PROJECT.docBaseUrl) || new URL(page.docUrl).pathname.split('/').includes(PROJECT.framework.split('/').pop()!);
+    if (!sameFramework) {
       problems.push({
         scope,
         severity: 'error',

@@ -5,8 +5,8 @@ import GovernedActionTool from "../components/interact/governed/GovernedActionTo
 </script>
 
 <template>
-  <!-- HARNESS: runtime-url -> harness runtime 8630 (doc: /api/copilotkit). The page shows no agent: "default" = sample_agent (Deep Agents quickstart agent, langgraph dev 8631) -->
-  <CopilotKitProvider runtime-url="http://localhost:8630/api/copilotkit">
+  <!-- HARNESS: runtime-url -> harness runtime 8640 (doc: /api/copilotkit). The page shows no agent: "default" = sample_agent (Deep Agents quickstart agent, langgraph dev 8641) -->
+  <CopilotKitProvider runtime-url="http://localhost:8640/api/copilotkit">
     <GovernedActionApproval />
     <GovernedActionTool />
     <CopilotChat />

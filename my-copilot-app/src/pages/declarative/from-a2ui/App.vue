@@ -5,9 +5,9 @@ import { appUI } from "./app-ui";
 </script>
 
 <template>
-  <!-- CHANGED: doc runtime-url="/api/copilotkit" 404s on Vite; harness runtime 8630, /from-a2ui prefix = LangGraphAgent to sample_agent
+  <!-- CHANGED: doc runtime-url="/api/copilotkit" 404s on Vite; harness runtime 8640, /from-a2ui prefix = LangGraphAgent to sample_agent
        (Deep Agent with CopilotKitMiddleware), with the page's "Runtime, after" (no A2UI option). -->
-  <CopilotKitProvider runtime-url="http://localhost:8630/from-a2ui/api/copilotkit" :generativeUI="{ ui: appUI }">
+  <CopilotKitProvider runtime-url="http://localhost:8640/from-a2ui/api/copilotkit" :generativeUI="{ ui: appUI }">
     <slot />
   </CopilotKitProvider>
 </template>

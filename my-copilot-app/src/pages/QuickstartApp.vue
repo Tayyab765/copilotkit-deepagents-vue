@@ -4,9 +4,9 @@ import { CopilotKitProvider, CopilotChat } from "@copilotkit/vue/v2";
 </script>
 
 <template>
-  <!-- HARNESS: runtime port 8200 -> 8635 (server.ts via its PORT override, QA-RULES §4) -->
+  <!-- HARNESS: runtime port 8200 -> 8645 (server.ts via its PORT override, QA-RULES §4) -->
   <CopilotKitProvider
-    runtime-url="http://localhost:8635/api/copilotkit"
+    runtime-url="http://localhost:8645/api/copilotkit"
   >
     <div style="height: 100vh">
       <CopilotChat />

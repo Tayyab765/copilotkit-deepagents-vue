@@ -4,15 +4,15 @@
 // One CopilotRuntime per path prefix, each registering the agent ids its page uses:
 //   /api/copilotkit            -> sample_agent (ADDED: the Deep Agents quickstart's agent; pages that give no agent)
 //   /<page>/api/copilotkit     -> that page's own graph
-// Port 8630 (doc: 8200, QA-RULES §4).
+// Port 8640 (doc: 8200, QA-RULES §4).
 import { createServer } from "node:http";
 import { CopilotRuntime } from "@copilotkit/runtime/v2";
 import { createCopilotNodeListener } from "@copilotkit/runtime/v2/node";
 import { LangGraphAgent } from "@copilotkit/runtime/langgraph";
 import { chatListeners } from "./server.chat"; // HARNESS (chat pages): their runtimes, see server.chat.ts
 
-// CHANGED: the LangGraph API server (`langgraph dev`) on 8631 (doc: 8123 / 8000).
-const LANGGRAPH_URL = process.env.LANGGRAPH_DEPLOYMENT_URL ?? "http://localhost:8631";
+// CHANGED: the LangGraph API server (`langgraph dev`) on 8641 (doc: 8123 / 8000).
+const LANGGRAPH_URL = process.env.LANGGRAPH_DEPLOYMENT_URL ?? "http://localhost:8641";
 export const graph = (graphId: string) =>
   new LangGraphAgent({ deploymentUrl: LANGGRAPH_URL, graphId, langsmithApiKey: "" });
 
@@ -79,7 +79,7 @@ const listeners = Object.entries(RUNTIMES)
 
 listeners.unshift(...chatListeners); // HARNESS (chat pages): before the "" fallback
 
-const port = Number(process.env.PORT ?? 8630);
+const port = Number(process.env.PORT ?? 8640);
 
 createServer((req, res) => {
   const hit = listeners.find((l) => (req.url ?? "").startsWith(`${l.prefix}/api/copilotkit`));

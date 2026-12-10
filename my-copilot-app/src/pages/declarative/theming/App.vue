@@ -10,8 +10,8 @@ const theme: GenerativeUITheme = {
 </script>
 
 <template>
-  <!-- CHANGED: doc runtime-url="/api/copilotkit" 404s on Vite; harness runtime 8630, /theming prefix = LangGraphAgent to sample_agent (Deep Agent with CopilotKitMiddleware). -->
-  <CopilotKitProvider runtime-url="http://localhost:8630/theming/api/copilotkit" :generativeUI="{ ui: standardUI, theme }">
+  <!-- CHANGED: doc runtime-url="/api/copilotkit" 404s on Vite; harness runtime 8640, /theming prefix = LangGraphAgent to sample_agent (Deep Agent with CopilotKitMiddleware). -->
+  <CopilotKitProvider runtime-url="http://localhost:8640/theming/api/copilotkit" :generativeUI="{ ui: standardUI, theme }">
     <slot />
   </CopilotKitProvider>
 </template>

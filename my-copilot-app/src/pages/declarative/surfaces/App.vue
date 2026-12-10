@@ -10,9 +10,9 @@ function onError(info: GenerativeUIErrorInfo) {
 </script>
 
 <template>
-  <!-- CHANGED: doc runtime-url="/api/copilotkit" 404s on Vite; harness runtime 8630, /surfaces prefix = LangGraphAgent to sample_agent (Deep Agent with CopilotKitMiddleware). -->
+  <!-- CHANGED: doc runtime-url="/api/copilotkit" 404s on Vite; harness runtime 8640, /surfaces prefix = LangGraphAgent to sample_agent (Deep Agent with CopilotKitMiddleware). -->
   <CopilotKitProvider
-    runtime-url="http://localhost:8630/surfaces/api/copilotkit"
+    runtime-url="http://localhost:8640/surfaces/api/copilotkit"
     :generativeUI="{ ui: shopUI, errorBoundary: { onError, fallback: RetryFallback } }"
   >
     <slot />

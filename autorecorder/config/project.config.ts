@@ -90,12 +90,12 @@ export const PROJECT: ProjectConfig = {
 
   docBaseUrl: 'https://docs.copilotkit.ai/vue/deepagents',
 
-  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:5220',
-  backendUrl: process.env.BACKEND_URL || 'http://localhost:8631',
+  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:5230',
+  backendUrl: process.env.BACKEND_URL || 'http://localhost:8641',
   backendHealthPath: '/ok',
 
-  frontendStartCmd: './start-all.sh   (Vite on 5220, runtime server.deepagents.ts on 8630)',
-  backendStartCmd: './start-all.sh   (langgraph dev on 8631, quickstart server.ts on 8635)',
+  frontendStartCmd: './start-all.sh   (Vite on 5230, runtime server.deepagents.ts on 8640)',
+  backendStartCmd: './start-all.sh   (langgraph dev on 8641, quickstart server.ts on 8645)',
 
   demoSuffix: '',
 

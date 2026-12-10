@@ -4,8 +4,8 @@ import DashboardAgent from "./components/DashboardAgent.vue";
 </script>
 
 <template>
-  <!-- HARNESS: doc runtime-url="/api/copilotkit" 404s on Vite (no proxy shown); harness runtime on 8630 ("default" = sample_agent, the Deep Agents quickstart agent). -->
-  <CopilotKitProvider runtime-url="http://localhost:8630/api/copilotkit">
+  <!-- HARNESS: doc runtime-url="/api/copilotkit" 404s on Vite (no proxy shown); harness runtime on 8640 ("default" = sample_agent, the Deep Agents quickstart agent). -->
+  <CopilotKitProvider runtime-url="http://localhost:8640/api/copilotkit">
     <DashboardAgent />
   </CopilotKitProvider>
 </template>
