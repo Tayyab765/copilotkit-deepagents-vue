@@ -91,11 +91,11 @@ export const PROJECT: ProjectConfig = {
   docBaseUrl: 'https://docs.copilotkit.ai/vue/deepagents',
 
   frontendUrl: process.env.FRONTEND_URL || 'http://localhost:5220',
-  backendUrl: process.env.BACKEND_URL || 'http://localhost:8621',
+  backendUrl: process.env.BACKEND_URL || 'http://localhost:8631',
   backendHealthPath: '/ok',
 
-  frontendStartCmd: './start-all.sh   (Vite on 5220, runtime server.deepagents.ts on 8620)',
-  backendStartCmd: './start-all.sh   (langgraph dev on 8621, quickstart server.ts on 8625)',
+  frontendStartCmd: './start-all.sh   (Vite on 5220, runtime server.deepagents.ts on 8630)',
+  backendStartCmd: './start-all.sh   (langgraph dev on 8631, quickstart server.ts on 8635)',
 
   demoSuffix: '',
 
@@ -104,6 +104,8 @@ export const PROJECT: ProjectConfig = {
 
 /** Absolute doc URL for a page's `docPath`. */
 export function docUrlFor(docPath: string): string {
+  // HARNESS: a page outside docBaseUrl may give a full URL (the Declarative pages: /deepagents/generative-ui/components/...).
+  if (/^https?:\/\//.test(docPath)) return docPath;
   return `${PROJECT.docBaseUrl.replace(/\/$/, '')}/${docPath.replace(/^\//, '')}`;
 }
 

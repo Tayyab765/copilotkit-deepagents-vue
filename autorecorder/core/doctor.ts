@@ -177,7 +177,9 @@ function checkPages(rootDir: string, problems: Problem[]): void {
     }
     filenames.add(page.filename);
 
-    if (!page.docUrl.startsWith(PROJECT.docBaseUrl)) {
+    // A full-URL docPath is an explicit page outside docBaseUrl (QA-RULES §9: in another sidebar the framework's
+    // reader reaches, or linked from a reachable page), as drift.mjs and pages/common.py accept: not an escape.
+    if (!page.docUrl.startsWith(PROJECT.docBaseUrl) && !/^https?:\/\//.test(page.docPath ?? '')) {
       problems.push({
         scope,
         severity: 'error',

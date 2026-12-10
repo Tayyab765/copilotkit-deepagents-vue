@@ -5,8 +5,8 @@ import OrderSearch from "../components/interact/webmcp/OrderSearch.vue";
 </script>
 
 <template>
-  <!-- HARNESS: runtime-url -> harness runtime 8620, "default" = sample_agent (the Deep Agents quickstart agent) -->
-  <CopilotKitProvider runtime-url="http://localhost:8620/api/copilotkit">
+  <!-- HARNESS: runtime-url -> harness runtime 8630, "default" = sample_agent (the Deep Agents quickstart agent) -->
+  <CopilotKitProvider runtime-url="http://localhost:8630/api/copilotkit">
     <OrderSearch />
     <CopilotChat />
   </CopilotKitProvider>

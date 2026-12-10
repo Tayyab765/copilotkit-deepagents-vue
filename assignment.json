@@ -12,7 +12,9 @@
   "deepagents": "0.7.44",
   "copilotkit": "0.1.97",
   "langgraph": "1.2.25",
-  "langchain-openai": "1.8.5"
+  "langchain-openai": "1.8.5",
+  "chart.js": "4.6.3",
+  "maplibre-gl": "6.21.0"
  },
  "testedContext": {
   "os": "Microsoft Windows 11 Home",
@@ -321,6 +323,156 @@
    ],
    "notes": [
     "Issue: the page says \"Not available for Langchain DeepAgents yet\" and gives no code."
+   ],
+   "links": []
+  },
+  {
+   "id": "components",
+   "label": "Components and surfaces",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": false,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components",
+   "reachable": "sidebar",
+   "sidebarRoot": "deepagents",
+   "status": "✅",
+   "findings": [
+    9
+   ],
+   "notes": [
+    "Note: Deep Agent asks which product for the step 4 prompt; the table renders once answered."
+   ],
+   "links": []
+  },
+  {
+   "id": "surfaces",
+   "label": "Surfaces",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/surfaces",
+   "reachable": "sidebar",
+   "sidebarRoot": "deepagents",
+   "status": "✅",
+   "findings": [
+    10
+   ],
+   "notes": [
+    "Note: product type, shop-ui and ProductRow never shown; no product source, so products are given in the prompt."
+   ],
+   "links": []
+  },
+  {
+   "id": "catalogs",
+   "label": "Catalogs",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/catalogs",
+   "reachable": "sidebar",
+   "sidebarRoot": "deepagents",
+   "status": "✅",
+   "findings": [
+    11
+   ],
+   "notes": [
+    "Note: ProductCard copies values from a tool result no page gives; products are given in the prompt."
+   ],
+   "links": []
+  },
+  {
+   "id": "standard-catalog",
+   "label": "Standard catalog",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/standard-catalog",
+   "reachable": "sidebar",
+   "sidebarRoot": "deepagents",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "state-and-actions",
+   "label": "State and actions",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/state-and-actions",
+   "reachable": "sidebar",
+   "sidebarRoot": "deepagents",
+   "status": "✅",
+   "findings": [
+    12
+   ],
+   "notes": [
+    "Note: two shop-ui.ts snippets merged; cart-store and imports never shown."
+   ],
+   "links": []
+  },
+  {
+   "id": "theming",
+   "label": "Theming",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/theming",
+   "reachable": "sidebar",
+   "sidebarRoot": "deepagents",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "transports",
+   "label": "Transports",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/transports",
+   "reachable": "sidebar",
+   "sidebarRoot": "deepagents",
+   "status": "✅",
+   "findings": [
+    9
+   ],
+   "notes": [
+    "Note: same clarifying question as Components and surfaces (#9)."
+   ],
+   "links": []
+  },
+  {
+   "id": "markdown-mode",
+   "label": "Markdown mode",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/markdown-mode",
+   "reachable": "sidebar",
+   "sidebarRoot": "deepagents",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "from-a2ui",
+   "label": "Adopt from A2UI",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/deepagents/generative-ui/components/from-a2ui",
+   "reachable": "sidebar",
+   "sidebarRoot": "deepagents",
+   "status": "✅",
+   "findings": [
+    13
+   ],
+   "notes": [
+    "Note: Airport, Arrow and z never defined or imported."
    ],
    "links": []
   },

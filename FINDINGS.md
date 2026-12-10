@@ -1,7 +1,7 @@
 # Findings: CopilotKit docs, Deep Agents (Python) + Vue
 
 Open doc defects for https://docs.copilotkit.ai/vue/deepagents (Vue 3 + Vite frontend, Deep Agents Python backend), found by following each page verbatim in this harness. Page statuses come from the team's QA status document (`team-testing-doc.docx`, Deep Agents › Guides (Vue), LangGraph.python column; Quickstarts › Vue). The document gives no reason for most failing rows, so each entry below quotes what the page itself shows.
-Stack: @copilotkit/vue 1.91.0, @copilotkit/runtime 1.91.0 (npm latest), @ag-ui/client 1.0.5, vue 3.5.47, vite 8.4.1; deepagents 0.7.44, copilotkit 0.1.97, langgraph 1.2.25, langchain-openai 1.8.5, langgraph-cli (inmem); Node 24.21.0, npm 12.2.0; Microsoft Windows 11 Home. Docs: https://docs.copilotkit.ai/vue/deepagents (snapshot 2026-12-03).
+Stack: @copilotkit/vue 1.91.0, @copilotkit/runtime 1.91.0 (npm latest), @ag-ui/client 1.0.5, vue 3.5.47, vite 8.4.1; deepagents 0.7.44, copilotkit 0.1.97, langgraph 1.2.25, langchain-openai 1.8.5, langgraph-cli (inmem); Node 24.21.0, npm 12.2.0; Microsoft Windows 11 Home. Docs: https://docs.copilotkit.ai/vue/deepagents (snapshot 2026-12-03); the Declarative pages (Deep Agents sidebar, Vue tab): https://docs.copilotkit.ai/deepagents/generative-ui/components (read 2026-12-08).
 
 ## Dev blockers
 
@@ -43,3 +43,9 @@ Stack: @copilotkit/vue 1.91.0, @copilotkit/runtime 1.91.0 (npm latest), @ag-ui/c
 ## Minor notes
 
 - **#8** [Tool Call Rendering](https://docs.copilotkit.ai/vue/deepagents/generative-ui/tool-rendering): `WeatherToolCard.vue` reads `parameters.city`, but the page's Deep Agent tool takes `location` (`def get_weather(location: str)`), so the card heading stays empty; the page also shows the "Not available for Langchain DeepAgents yet" banner.
+
+- **#9** [Components and surfaces](https://docs.copilotkit.ai/deepagents/generative-ui/components): the Vue tab sets up only a `BuiltInAgent` (step 2); for a Deep Agent the page says only "Do step 3 only ... For a LangChain Python agent, add `CopilotKitMiddleware`". On that setup the step 4 prompt "Compare the Starter, Team, and Enterprise plans in a table" gets a question back ("Which product or service...?", 4 of 4 runs, also on [Transports](https://docs.copilotkit.ai/deepagents/generative-ui/components/transports)); the table renders once the reader answers.
+- **#10** [Surfaces](https://docs.copilotkit.ai/deepagents/generative-ui/components/surfaces): `FeaturedProducts.vue` imports `../product`, `../shop-ui` and `./ProductRow.vue`, which the page never shows (`shop-ui` is on the next page, Catalogs); no product source is given, so "show me cheap running shoes" gets "I can't access a product catalog"; with products in the prompt the agent swaps the Featured Products row.
+- **#11** [Catalogs](https://docs.copilotkit.ai/deepagents/generative-ui/components/catalogs): `ProductCard`'s description says "Copy every value from a product of a tool result", but no page gives that tool; without product data the grid can render with no cards.
+- **#12** [State and actions](https://docs.copilotkit.ai/deepagents/generative-ui/components/state-and-actions): two separate `src/shop-ui.ts` snippets (state + `bind`, then `functions` + `events`) for the same `ProductCard` must be merged by hand; `useCartStore` (`./cart-store`) is never shown, the snippets leave out the `z`, `createGenerativeUI` and `ProductCard` imports, and the page's `ProductCard.vue` never renders the bound `inCart`.
+- **#13** [Adopt from A2UI](https://docs.copilotkit.ai/deepagents/generative-ui/components/from-a2ui): the Vue "After" catalog uses `Airport`, `Arrow` and `z` without defining or importing them.

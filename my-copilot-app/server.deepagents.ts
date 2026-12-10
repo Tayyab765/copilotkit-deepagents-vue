@@ -4,15 +4,15 @@
 // One CopilotRuntime per path prefix, each registering the agent ids its page uses:
 //   /api/copilotkit            -> sample_agent (ADDED: the Deep Agents quickstart's agent; pages that give no agent)
 //   /<page>/api/copilotkit     -> that page's own graph
-// Port 8620 (doc: 8200, QA-RULES §4).
+// Port 8630 (doc: 8200, QA-RULES §4).
 import { createServer } from "node:http";
 import { CopilotRuntime } from "@copilotkit/runtime/v2";
 import { createCopilotNodeListener } from "@copilotkit/runtime/v2/node";
 import { LangGraphAgent } from "@copilotkit/runtime/langgraph";
 import { chatListeners } from "./server.chat"; // HARNESS (chat pages): their runtimes, see server.chat.ts
 
-// CHANGED: the LangGraph API server (`langgraph dev`) on 8621 (doc: 8123 / 8000).
-const LANGGRAPH_URL = process.env.LANGGRAPH_DEPLOYMENT_URL ?? "http://localhost:8621";
+// CHANGED: the LangGraph API server (`langgraph dev`) on 8631 (doc: 8123 / 8000).
+const LANGGRAPH_URL = process.env.LANGGRAPH_DEPLOYMENT_URL ?? "http://localhost:8631";
 export const graph = (graphId: string) =>
   new LangGraphAgent({ deploymentUrl: LANGGRAPH_URL, graphId, langsmithApiKey: "" });
 
@@ -30,6 +30,18 @@ const RUNTIMES: Record<string, { graphId: string; ids: string[] }> = {
   "/use-interrupt": { graphId: "interrupt_agent", ids: ["default", "gen-ui-interrupt"] }, // page's agentId
   "/headless-interrupts": { graphId: "interrupt_agent", ids: ["default", "interrupt-headless"] }, // page's agentId
   "/subagents": { graphId: "sample_agent", ids: ["default"] }, // the page gives no code for Deep Agents
+  // Declarative generative UI pages (/deepagents/generative-ui/components/...). Their Vue tabs set up a BuiltInAgent
+  // (Components and surfaces, step 2); the page's own path for an existing setup is "Do step 3 only ... For a LangChain
+  // Python agent, add CopilotKitMiddleware": sample_agent is the Deep Agents quickstart agent with that middleware.
+  "/components": { graphId: "sample_agent", ids: ["default"] },
+  "/surfaces": { graphId: "sample_agent", ids: ["default"] },
+  "/catalogs": { graphId: "sample_agent", ids: ["default"] },
+  "/standard-catalog": { graphId: "sample_agent", ids: ["default"] },
+  "/state-and-actions": { graphId: "sample_agent", ids: ["default"] },
+  "/theming": { graphId: "sample_agent", ids: ["default"] },
+  "/transports": { graphId: "sample_agent", ids: ["default"] },
+  "/markdown-mode": { graphId: "sample_agent", ids: ["default"] },
+  "/from-a2ui": { graphId: "sample_agent", ids: ["default"] },
 };
 
 const RUNTIME_OPTIONS: Record<string, Record<string, unknown>> = {};
@@ -47,6 +59,10 @@ RUNTIME_OPTIONS["/mcp-apps"] = {
   },
 };
 
+// doc (Transports, "Tool transport"): `generativeUI: true` on the CopilotRuntime, verbatim (the doc's
+// app/api/copilotkit/route.ts is a Next.js file; this harness's runtime is this Node server).
+RUNTIME_OPTIONS["/transports"] = { generativeUI: true };
+
 const listeners = Object.entries(RUNTIMES)
   .sort((a, b) => b[0].length - a[0].length)
   .map(([prefix, { graphId, ids }]) => ({
@@ -63,7 +79,7 @@ const listeners = Object.entries(RUNTIMES)
 
 listeners.unshift(...chatListeners); // HARNESS (chat pages): before the "" fallback
 
-const port = Number(process.env.PORT ?? 8620);
+const port = Number(process.env.PORT ?? 8630);
 
 createServer((req, res) => {
   const hit = listeners.find((l) => (req.url ?? "").startsWith(`${l.prefix}/api/copilotkit`));

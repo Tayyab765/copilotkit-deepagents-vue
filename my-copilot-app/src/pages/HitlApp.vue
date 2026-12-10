@@ -5,8 +5,8 @@ import MeetingApproval from "../components/interact/hitl/MeetingApproval.vue";
 </script>
 
 <template>
-  <!-- HARNESS: runtime-url -> harness runtime 8620 /hitl = graph interrupt_agent (backend/agents/interrupt_agent.py, from the page) -->
-  <CopilotKitProvider runtime-url="http://localhost:8620/hitl/api/copilotkit">
+  <!-- HARNESS: runtime-url -> harness runtime 8630 /hitl = graph interrupt_agent (backend/agents/interrupt_agent.py, from the page) -->
+  <CopilotKitProvider runtime-url="http://localhost:8630/hitl/api/copilotkit">
     <MeetingApproval />
     <CopilotChat />
   </CopilotKitProvider>

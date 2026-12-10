@@ -2,16 +2,17 @@
  * One entry per tested doc page of https://docs.copilotkit.ai/vue/deepagents, in the order the clips are
  * numbered. docUrl, demoUrl and the filename are derived from project.config.ts.
  * One Vite app (5220), one root per route (my-copilot-app/src/App.vue). Quickstart: its own server.ts verbatim
- * (BuiltInAgent, 8625). Other pages: my-copilot-app/server.deepagents.ts (8620), LangGraphAgents to this repo's
- * Deep Agents on `langgraph dev` (8621, backend/langgraph.json). Pages that give no agent run on sample_agent,
+ * (BuiltInAgent, 8635). Other pages: my-copilot-app/server.deepagents.ts (8630), LangGraphAgents to this repo's
+ * Deep Agents on `langgraph dev` (8631, backend/langgraph.json). Pages that give no agent run on sample_agent,
  * the Deep Agents quickstart's agent (harness code: the Vue quickstart only sets up BuiltInAgent).
- * Pages are grouped in pages-chat.ts, pages-genui.ts and pages-interact.ts (id = assignment.json pages[].id,
+ * Pages are grouped in pages-chat.ts, pages-genui.ts, pages-interact.ts and pages-declarative.ts (id = assignment.json pages[].id,
  * route = App.vue route).
  */
 import { definePages } from '../core/types';
 import { PAGES_CHAT } from './pages-chat';
 import { PAGES_GENUI } from './pages-genui';
 import { PAGES_INTERACT } from './pages-interact';
+import { PAGES_DECLARATIVE } from './pages-declarative';
 
 export const SKIP_RECORDING: Record<string, string> = {};
 
@@ -21,13 +22,13 @@ export const PAGES = definePages([
     name: 'Quickstart (Vue)',
     videoName: 'Quickstart',
     docPath: '',
-    route: '/',
+    route: '/quickstart', // the harness home is /
     ideFile: 'my-copilot-app/VERSIONS.md',
     startLine: 6,
     endLine: 20,
     extraTabs: [
       { filePath: 'my-copilot-app/server.ts', startLine: 1, endLine: 26 },
-      { filePath: 'my-copilot-app/src/main.ts', startLine: 1, endLine: 5 },
+      { filePath: 'my-copilot-app/src/main.quickstart.ts', startLine: 1, endLine: 5 },
       { filePath: 'my-copilot-app/src/pages/QuickstartApp.vue', startLine: 1, endLine: 15 },
     ],
     prompt: 'Tell me in one sentence what this app can do.',
@@ -36,4 +37,5 @@ export const PAGES = definePages([
   ...PAGES_CHAT,
   ...PAGES_GENUI,
   ...PAGES_INTERACT,
+  ...PAGES_DECLARATIVE,
 ]);

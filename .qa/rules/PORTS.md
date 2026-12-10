@@ -205,6 +205,6 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8610 | Copilot Runtime (frontend/server.ts; doc: 8200), with the MCP Apps / Threads / Voice page runtimes under their own path |
 |  | 8611 | Agent Spec agent server (backend/main.py), one AG-UI path per page agent |
 | copilotkit-deepagents-vue (`deepagents/vue`) | 5220 | frontend (Vite) |
-|  | 8620 | Copilot Runtime (my-copilot-app/server.deepagents.ts, one runtime per path prefix) |
-|  | 8621 | Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent |
-|  | 8625 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only) |
+|  | 8630 | Copilot Runtime (my-copilot-app/server.deepagents.ts, one runtime per path prefix) |
+|  | 8631 | Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent |
+|  | 8635 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only) |

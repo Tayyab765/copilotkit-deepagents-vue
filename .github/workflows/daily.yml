@@ -362,7 +362,7 @@ jobs:
           set -euo pipefail
           mkdir -p logs
           nohup bash start-all.sh > logs/start-all.log 2>&1 &
-          for hp in 8621/ok 8625/api/copilotkit/info 8620/api/copilotkit/info 5220/; do
+          for hp in 8631/ok 8635/api/copilotkit/info 8630/api/copilotkit/info 5220/; do
             port=${hp%%/*}; path=/${hp#*/}
             ok=
             tries=120; case "$port" in 8???) tries=48 ;; esac   # a dead backend costs 4 min, not 10
@@ -519,7 +519,7 @@ jobs:
           set -euo pipefail
           mkdir -p logs
           nohup bash start-all.sh > logs/start-all.log 2>&1 &
-          for hp in 8621/ok 8625/api/copilotkit/info 8620/api/copilotkit/info 5220/; do
+          for hp in 8631/ok 8635/api/copilotkit/info 8630/api/copilotkit/info 5220/; do
             port=${hp%%/*}; path=/${hp#*/}
             ok=
             tries=120; case "$port" in 8???) tries=48 ;; esac   # a dead backend costs 4 min, not 10
@@ -690,7 +690,7 @@ jobs:
           set -euo pipefail
           mkdir -p logs
           nohup bash start-all.sh > logs/start-all.log 2>&1 &
-          for hp in 8621/ok 8625/api/copilotkit/info 8620/api/copilotkit/info 5220/; do
+          for hp in 8631/ok 8635/api/copilotkit/info 8630/api/copilotkit/info 5220/; do
             port=${hp%%/*}; path=/${hp#*/}
             ok=
             tries=120; case "$port" in 8???) tries=48 ;; esac   # a dead backend costs 4 min, not 10

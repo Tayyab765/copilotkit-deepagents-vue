@@ -23,7 +23,7 @@ Every service must be up first — the recorder refuses to start otherwise, beca
 a video of a dead page is worse than no video.
 
 ```bash
-bash ../start-all.sh      # langgraph dev 8621, runtime 8620, quickstart runtime 8625, Vite 5220
+bash ../start-all.sh      # langgraph dev 8631, runtime 8630, quickstart runtime 8635, Vite 5220
 ```
 
 Then:

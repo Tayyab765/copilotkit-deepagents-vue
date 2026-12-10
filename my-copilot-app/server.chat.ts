@@ -1,4 +1,4 @@
-// HARNESS: runtimes for the "chat" page group, mounted by server.deepagents.ts on 8620 (one per path prefix).
+// HARNESS: runtimes for the "chat" page group, mounted by server.deepagents.ts on 8630 (one per path prefix).
 // The Vue pages use runtime-url="/api/copilotkit", which 404s on Vite (no proxy, no runtime on 5220), and agent
 // ids no page registers ("my-agent", "support"), so each prefix registers the ids its page uses:
 //   /chat/api/copilotkit           default + my-agent -> sample_agent (Prebuilt Components, Slots, Headless UI)
@@ -11,9 +11,9 @@ try {
   process.loadEnvFile(".env.intelligence"); // HARNESS: local key file (gitignored); CI passes the env var
 } catch {}
 
-// CHANGED: the LangGraph API server (`langgraph dev`, backend/langgraph.json) on 8621; sample_agent = the Deep Agents
+// CHANGED: the LangGraph API server (`langgraph dev`, backend/langgraph.json) on 8631; sample_agent = the Deep Agents
 // quickstart's agent (ADDED: the Vue pages give no agent).
-const LANGGRAPH_URL = process.env.LANGGRAPH_DEPLOYMENT_URL ?? "http://localhost:8621";
+const LANGGRAPH_URL = process.env.LANGGRAPH_DEPLOYMENT_URL ?? "http://localhost:8631";
 const sample = () => new LangGraphAgent({ deploymentUrl: LANGGRAPH_URL, graphId: "sample_agent", langsmithApiKey: "" });
 
 const runtimes: Record<string, CopilotRuntime> = {

@@ -20,14 +20,15 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 
 - Ports (never 3000 / 8000):
   - **5220**: frontend (Vite)
-  - **8620**: Copilot Runtime (my-copilot-app/server.deepagents.ts, one runtime per path prefix)
-  - **8621**: Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent
-  - **8625**: the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only)
+  - **8630**: Copilot Runtime (my-copilot-app/server.deepagents.ts, one runtime per path prefix)
+  - **8631**: Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent
+  - **8635**: the Vue quickstart's own server.ts (BuiltInAgent, quickstart route only)
 - Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
-- The doc's ports 5173 / 8200 / 8000 are overridden. The runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`), each a `LangGraphAgent` to a graph on 8621.
+- The doc's ports 5173 / 8200 / 8000 are overridden. The runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`), each a `LangGraphAgent` to a graph on 8631.
 - Each Deep Agents page's agent is the doc's Python tab verbatim in `backend/agents/*.py`; pages with no agent code run on `sample_agent` (the Deep Agents quickstart's Python agent: the Vue quickstart only sets up `BuiltInAgent`).
 - Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`).
 - `vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings.
+- The Declarative generative UI pages (Components and surfaces and its sub-pages) are in the Deep Agents sidebar (`/deepagents/generative-ui/components/...`) with a Vue tab, not under /vue/deepagents: full-URL `docPath`, `sidebarRoot: deepagents`, routes in `my-copilot-app/src/pages/declarative/`, all on `sample_agent` (the page's own path for an existing setup: add `CopilotKitMiddleware`).
 - Start everything: `bash start-all.sh`. Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `doctor`); `autorecorder/core/` is generated, never edited here.
 - `assignment.json` is the single record per page: status, findings, and for a working page its clip.
 
