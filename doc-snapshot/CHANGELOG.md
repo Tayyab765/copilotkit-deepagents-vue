@@ -44,3 +44,7 @@ What each `drift.mjs --sync` took into the snapshot (newest first).
 ## 2026-12-03 (nav)
 
 - sidebar: baseline saved (8 pages)
+
+## 2026-12-11 (webmcp)
+
+- webmcp: HIGH code, structure (+144 / -75)
