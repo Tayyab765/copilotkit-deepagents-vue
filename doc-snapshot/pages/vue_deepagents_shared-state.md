@@ -227,7 +227,7 @@ import SharedWorkspace from "./components/SharedWorkspace.vue";
 
 ## Streaming partial state updates [#streaming-partial-state-updates]
 
-By default, shared state only updates *between* backend checkpoints, so a long-running tool call appears as one big burst at the end. State streaming copies a tool argument into a state key while the model writes it, so the UI can watch the answer assemble token-by-token. The sample below is the LangGraph (Python) version.
+By default, shared state only updates *between* backend checkpoints, so a long-running tool call appears as one big burst at the end. State streaming copies a tool argument into a state key while the model writes it, so the UI can watch the answer assemble token-by-token. The sample below is the LangChain (Python) version.
 
 > **Not available for Langchain DeepAgents yet.** This sample comes from the showcase's `shared-state-streaming` demo, and Langchain DeepAgents doesn't have it yet.
 

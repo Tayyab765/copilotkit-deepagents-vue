@@ -47,4 +47,16 @@ What each `drift.mjs --sync` took into the snapshot (newest first).
 
 ## 2026-12-11 (webmcp)
 
+## 2026-12-17 (, generative-ui/state-rendering, generative-ui/tool-rendering, inspector, multi-agent/subagents, shared-state, shared-state/agent-readonly, shared-state/streaming)
+
+- Reviewed 2026-12-17: the docs renamed "LangGraph" to "LangChain" (prose and the "Not available yet" banner links); no step or code changed, so the harness is unchanged and each page keeps its status.
+- multi-agent/subagents: MEDIUM structure, banner (+1 / -1)
+- shared-state: LOW prose (+1 / -1)
+- generative-ui/tool-rendering: MEDIUM structure, banner (+1 / -1)
+- inspector: LOW prose (+11 / -6)
+- (root): LOW prose (+1 / -1)
+- shared-state/agent-readonly: LOW prose (+1 / -1)
+- generative-ui/state-rendering: MEDIUM structure, banner (+1 / -1)
+- shared-state/streaming: MEDIUM structure, banner (+2 / -2)
+
 - webmcp: HIGH code, structure (+144 / -75)

@@ -1,6 +1,6 @@
 {
  "root": "vue/deepagents",
- "savedAt": "2026-12-11",
+ "savedAt": "2026-12-17",
  "pages": {
   "/vue/deepagents": [
    "/vue/deepagents/backend/copilot-runtime",
@@ -51,6 +51,7 @@
    "/vue/deepagents/backend/runtime-endpoints",
    "/vue/deepagents/frontend-tools",
    "/vue/deepagents/headless-threads",
+   "/vue/deepagents/intelligence/learned-skills",
    "/vue/deepagents/intelligence/overview",
    "/vue/deepagents/intelligence/quickstart",
    "/vue/deepagents/learning",
