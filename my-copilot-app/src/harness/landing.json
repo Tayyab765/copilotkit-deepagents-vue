@@ -289,13 +289,13 @@
    "id": "state-rendering",
    "label": "State Rendering",
    "group": "Controlled",
-   "status": "❌",
+   "status": "✅",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/vue/deepagents/generative-ui/state-rendering",
    "route": "/state-rendering",
    "prompt": "Research the history of the Eiffel Tower in three short tasks.",
    "notes": [
-    "Issue: Vue panel reads status/draft/progress; the page's Deep Agent only writes searches; its UI step is React."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "findings": [
     1
@@ -375,13 +375,13 @@
    "id": "shared-state-rendering",
    "label": "Render agent state in your app",
    "group": "Shared state",
-   "status": "❌",
+   "status": "✅",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/vue/deepagents/shared-state/rendering-in-app",
    "route": "/shared-state-rendering",
    "prompt": "Mark the prototype item as done.",
    "notes": [
-    "Issue: no agent on the page writes the items the Vue canvas renders."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "findings": [
     2
@@ -403,13 +403,13 @@
    "id": "shared-state-streaming",
    "label": "State Streaming",
    "group": "Shared state",
-   "status": "❌",
+   "status": "✅",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/vue/deepagents/shared-state/streaming",
    "route": "/shared-state-streaming",
    "prompt": "Write a short four line poem about the sea.",
    "notes": [
-    "Issue: Vue view reads document; the page's Deep Agent streams searches; its UI step is React."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "findings": [
     3
@@ -460,13 +460,13 @@
    "id": "hitl",
    "label": "HITL Overview",
    "group": "Human-in-the-loop",
-   "status": "❌",
+   "status": "✅",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/vue/deepagents/human-in-the-loop",
    "route": "/hitl",
    "prompt": "Please book an onboarding call with the sales team, my name is Sam.",
    "notes": [
-    "Issue: the Deep Agents frontend step is React only (useInterrupt from react-core); no Vue code for it."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "findings": [
     4
@@ -493,13 +493,13 @@
    "id": "use-interrupt",
    "label": "Pausing the Agent for Input",
    "group": "Human-in-the-loop",
-   "status": "❌",
+   "status": "✅",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/vue/deepagents/human-in-the-loop/useInterrupt",
    "route": "/use-interrupt",
    "prompt": "Book a call with Alice about the roadmap.",
    "notes": [
-    "Issue: MeetingChat waits for a schedule_meeting interrupt; the page's agent only asks for its name."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "findings": [
     5
@@ -526,13 +526,13 @@
    "id": "headless-interrupts",
    "label": "Headless Interrupts",
    "group": "Human-in-the-loop",
-   "status": "❌",
+   "status": "✅",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/vue/deepagents/human-in-the-loop/headless",
    "route": "/headless-interrupts",
    "prompt": "Prepare the governed action.",
    "notes": [
-    "Issue: no agent for interrupt-headless; the page shows only the Vue panels."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "findings": [
     6

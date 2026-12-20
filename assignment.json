@@ -150,12 +150,12 @@
    "child": true,
    "docPath": "generative-ui/state-rendering",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     1
    ],
    "notes": [
-    "Issue: Vue panel reads status/draft/progress; the page's Deep Agent only writes searches; its UI step is React."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "links": []
   },
@@ -193,12 +193,12 @@
    "child": true,
    "docPath": "shared-state/rendering-in-app",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     2
    ],
    "notes": [
-    "Issue: no agent on the page writes the items the Vue canvas renders."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "links": []
   },
@@ -210,12 +210,12 @@
    "child": true,
    "docPath": "shared-state/streaming",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     3
    ],
    "notes": [
-    "Issue: Vue view reads document; the page's Deep Agent streams searches; its UI step is React."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "links": []
   },
@@ -240,12 +240,12 @@
    "child": true,
    "docPath": "human-in-the-loop",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     4
    ],
    "notes": [
-    "Issue: the Deep Agents frontend step is React only (useInterrupt from react-core); no Vue code for it."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "links": []
   },
@@ -257,12 +257,12 @@
    "child": true,
    "docPath": "human-in-the-loop/useInterrupt",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     5
    ],
    "notes": [
-    "Issue: MeetingChat waits for a schedule_meeting interrupt; the page's agent only asks for its name."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "links": []
   },
@@ -274,12 +274,12 @@
    "child": true,
    "docPath": "human-in-the-loop/headless",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     6
    ],
    "notes": [
-    "Issue: no agent for interrupt-headless; the page shows only the Vue panels."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "links": []
   },
