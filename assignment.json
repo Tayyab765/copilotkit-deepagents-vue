@@ -150,12 +150,12 @@
    "child": true,
    "docPath": "generative-ui/state-rendering",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
     1
    ],
    "notes": [
-    "Team doc (2026-12-20): ✅ Working (was ❌)."
+    "Issue: the Vue panel reads status/draft/completed/total, but the page's Deep Agent only streams `searches`; the panel stays on \"Idle\" (2 of 2 runs, 2026-12-21)."
    ],
    "links": []
   },
@@ -210,12 +210,12 @@
    "child": true,
    "docPath": "shared-state/streaming",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
     3
    ],
    "notes": [
-    "Team doc (2026-12-20): ✅ Working (was ❌)."
+    "Issue: the Vue view reads `document`, but the page's Deep Agent only streams `searches`; the text stays on \"Waiting for a draft…\" (2 of 2 runs, 2026-12-21)."
    ],
    "links": []
   },

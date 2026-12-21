@@ -289,13 +289,13 @@
    "id": "state-rendering",
    "label": "State Rendering",
    "group": "Controlled",
-   "status": "✅",
+   "status": "❌",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/vue/deepagents/generative-ui/state-rendering",
    "route": "/state-rendering",
-   "prompt": "Research the history of the Eiffel Tower in three short tasks.",
+   "prompt": "Write a report about the history of the Eiffel Tower.",
    "notes": [
-    "Team doc (2026-12-20): ✅ Working (was ❌)."
+    "Issue: the Vue panel reads status/draft/completed/total, but the page's Deep Agent only streams `searches`; the panel stays on \"Idle\" (2 of 2 runs, 2026-12-21)."
    ],
    "findings": [
     1
@@ -403,20 +403,20 @@
    "id": "shared-state-streaming",
    "label": "State Streaming",
    "group": "Shared state",
-   "status": "✅",
+   "status": "❌",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/vue/deepagents/shared-state/streaming",
    "route": "/shared-state-streaming",
-   "prompt": "Write a short four line poem about the sea.",
+   "prompt": "Draft a short document about the sea.",
    "notes": [
-    "Team doc (2026-12-20): ✅ Working (was ❌)."
+    "Issue: the Vue view reads `document`, but the page's Deep Agent only streams `searches`; the text stays on \"Waiting for a draft…\" (2 of 2 runs, 2026-12-21)."
    ],
    "findings": [
     3
    ],
    "files": [
     {
-     "path": "my-copilot-app/src/components/interact/streaming/StreamingDocument.vue",
+     "path": "my-copilot-app/src/pages/interact/shared-state-streaming/components/StreamingDocument.vue",
      "startLine": 1,
      "endLine": 24
     },
@@ -426,7 +426,7 @@
      "endLine": 64
     },
     {
-     "path": "my-copilot-app/src/pages/StreamingApp.vue",
+     "path": "my-copilot-app/src/pages/interact/shared-state-streaming/App.vue",
      "startLine": 1,
      "endLine": 12
     }
@@ -769,7 +769,7 @@
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/deepagents/generative-ui/components/state-and-actions",
    "route": "/state-and-actions",
-   "prompt": "Show a ProductCard for the product with productId \"trail-1\" named Trail Runner.",
+   "prompt": "Show me a product card for the Trail Runner shoe, product id trail-runner.",
    "notes": [
     "Note: two shop-ui.ts snippets merged; cart-store and imports never shown."
    ],

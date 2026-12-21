@@ -43,7 +43,7 @@ export const PAGES_GENUI: PageDefinition[] = [
       { filePath: `${G}/state-rendering/App.vue`, startLine: 1, endLine: 12 },
       { filePath: `${B}/state_rendering.py`, startLine: 1, endLine: 64 },
     ],
-    prompt: 'Research the history of the Eiffel Tower in three short tasks.',
+    prompt: 'Write a report about the history of the Eiffel Tower.', // the doc's own check step
     waitAfterPromptMs: 4000,
     // The doc promises the progress panel follows the agent state: status off Idle and the draft shown.
     expectUi: [{ name: 'progress-draft', selector: 'section[aria-live="polite"] article' }],

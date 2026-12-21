@@ -31,12 +31,12 @@ export const PAGES_INTERACT: PageDefinition[] = [
   {
     id: 'shared-state-streaming', name: 'State Streaming (Vue)', videoName: 'SharedStateStreaming', videoFile: '14-SharedStateStreaming',
     docPath: 'shared-state/streaming', route: '/shared-state-streaming',
-    ideFile: `${C}/streaming/StreamingDocument.vue`, startLine: 1, endLine: 24,
+    ideFile: `${P}/interact/shared-state-streaming/components/StreamingDocument.vue`, startLine: 1, endLine: 24,
     extraTabs: [
       { filePath: `${B}/state_streaming.py`, startLine: 1, endLine: 64 },
-      { filePath: `${P}/StreamingApp.vue`, startLine: 1, endLine: 12 },
+      { filePath: `${P}/interact/shared-state-streaming/App.vue`, startLine: 1, endLine: 12 },
     ],
-    prompt: 'Write a short four line poem about the sea.',
+    prompt: 'Draft a short document about the sea.', // the doc's own check step
     waitAfterPromptMs: 5000,
   },
   {

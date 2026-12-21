@@ -8,7 +8,7 @@ Stack: @copilotkit/vue 1.91.0, @copilotkit/runtime 1.91.0 (npm latest), @ag-ui/c
 ### [State Rendering](https://docs.copilotkit.ai/vue/deepagents/generative-ui/state-rendering)
 **#1 The Vue panel reads state the page's Deep Agent never writes; the Deep Agents UI step is React.**
 - **Doc:** banner "Not available for Langchain DeepAgents yet."; the Vue `ResearchProgress.vue` reads `type ResearchState = { status?: string; draft?: string; completed?: number; total?: number }` from agent `researcher`; the Deep Agents step's `agent.py` streams only `searches` (`StateItem(state_key="searches", ...)`), and its "Render the state in the UI" code is `app/page.tsx` with `useAgent` from `@copilotkit/react-core/v2`.
-- **Result:** team doc: ❌ Issue. A Vue reader gets a panel keyed to fields no agent on the page produces, and no Vue code for `searches`. React snippet kept in `my-copilot-app/doc-verbatim/state-rendering.page.tsx.txt`.
+- **Result:** with the page's prompt ("write a report") the agent finishes and streams `searches`, but the panel stays at "Idle" with the progress bar at 0/1 and no draft; the report appears only in the chat (2 of 2 runs, 2026-12-21, @copilotkit/vue 1.93.1). The page has no Vue code for `searches`. React snippet kept in `my-copilot-app/doc-verbatim/state-rendering.page.tsx.txt`.
 
 ### [Render agent state in your app](https://docs.copilotkit.ai/vue/deepagents/shared-state/rendering-in-app)
 **#2 No agent on the page writes the items the canvas renders.**
@@ -18,7 +18,7 @@ Stack: @copilotkit/vue 1.91.0, @copilotkit/runtime 1.91.0 (npm latest), @ag-ui/c
 ### [State Streaming](https://docs.copilotkit.ai/vue/deepagents/shared-state/streaming)
 **#3 The Vue view reads `document`; the page's Deep Agent streams `searches`; the Deep Agents UI step is React.**
 - **Doc:** banner "Not available for Langchain DeepAgents yet."; Vue `StreamingDocument.vue` renders `state.document` from agent `writer`; the Deep Agents `agent.py` streams `searches` (`report_research_progress`), and its UI step is `app/page.tsx` (`@copilotkit/react-core/v2`).
-- **Result:** team doc: ❌ Issue. The Vue view and the agent disagree on the state key, and the only code for `searches` is React. Snippet kept in `my-copilot-app/doc-verbatim/shared-state-streaming.page.tsx.txt`.
+- **Result:** with the page's prompt ("draft a short document") the LIVE badge shows, but the text stays at "Waiting for a draft…" during and after the run; the agent streams `searches` and the document appears only in the chat (2 of 2 runs, 2026-12-21, @copilotkit/vue 1.93.1). The only code for `searches` is React. Snippet kept in `my-copilot-app/doc-verbatim/shared-state-streaming.page.tsx.txt`.
 
 ### [HITL Overview](https://docs.copilotkit.ai/vue/deepagents/human-in-the-loop)
 **#4 The Deep Agents frontend step is React only.**
